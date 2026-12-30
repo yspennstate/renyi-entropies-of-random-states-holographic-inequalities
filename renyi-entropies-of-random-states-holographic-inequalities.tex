@@ -1,0 +1,709 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,lmodern,array,booktabs,graphicx}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Which R\'enyi entropies of a random state obey the holographic inequalities?},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\emergencystretch=3em
+\raggedbottom
+
+\makeatletter\def\@settitle{\begin{center}\LARGE\bfseries\@title\end{center}}\makeatother
+\title[R\'enyi entropies of random states]{Which R\'enyi entropies of a random state obey the holographic inequalities?}
+\author[]{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\subjclass[2020]{Primary 81P42; Secondary 33C05, 83C57, 60B20}
+\keywords{R\'enyi entropy, random states, holographic entropy cone, monogamy of mutual information, Narayana numbers}
+
+\begin{document}
+\pagestyle{plain}
+
+\begin{abstract}
+The entanglement entropies of holographic states satisfy linear inequalities, such as the monogamy of mutual information, that general quantum states violate. For a random pure state shared among any number of parties we study the R\'enyi entropies $S_p$ defined from the average of $\Tr\rho^p$. For every integer order $p$ from $2$ to $44$ and in all dimensions they satisfy every holographic inequality, and $44$ cannot be raised: four qubits violate the monogamy of mutual information at order $45$. In large dimensions the limit of $S_p$ satisfies the inequalities for every real order $p>0$. The refined R\'enyi entropies, which are the ones with a holographic dual, satisfy the inequalities in large dimensions for $0<p\le1$ and violate strong subadditivity for large $p$. At order $2$ the inequalities for $S_p$ also survive noise, for arbitrary channels on the single qubits and any amount of global depolarising.
+\end{abstract}
+
+\date{29 December 2026}
+\maketitle
+\enlargethispage{3pt}
+
+\section{Introduction}\label{ntsec:1}
+
+In holographic theories the entropy of a region is the area of a minimal surface~\cite{RT06}, and as a consequence the entropies of several regions obey inequalities that a general quantum state need not obey. The first is the monogamy of mutual information~\cite{HHM13}. The full set cuts out the holographic entropy cone, the set of entropy vectors that are minimal cuts of weighted graphs~\cite{BNOSSW15}.
+
+Random pure states are the simplest model of the black hole interior in the discussion of the Page curve~\cite{Page93}. Which typical states obey the inequalities is asked in~\cite{GH26}, a short review that lists random states of large systems among the states whose entropies are given by minimal cuts. At large dimensions more is known: in random tensor networks every R\'enyi entropy of fixed order approaches a minimal cut as the bond dimension grows~\cite{HNQTWY16}. Such limits stop short of any statement in fixed dimensions. Here we ask the question for R\'enyi entropies in fixed dimensions, for which we know of no earlier answer. This is not automatic. For general quantum states the R\'enyi entropies of order $p\ne1$ obey no linear inequality beyond non-negativity~\cite{LMW13}, not even subadditivity. They are also what experiments measure: the purity $\Tr\rho^2$ and the higher moments can be estimated from randomized measurements~\cite{Brydges19,HKP20}, while the von Neumann entropy needs the whole spectrum.
+
+Our results are these. In large dimensions every order $p>0$ is compatible with a graph (Theorem~\ref{thm:large} and its two corollaries). Every integer order from $2$ to $44$ is compatible in all dimensions (Theorem~\ref{thm:two}), and $44$ is the last such order, because of four qubits (Theorem~\ref{thm:qubits}). For four or more parties in fixed dimensions large orders are never compatible (Theorem~\ref{thm:order} is the case of four; with more parties, group them into four). At order $2$ this survives noise (Theorem~\ref{thm:noise}). The step that carries all orders at once is that the slope $g$ of the large dimension curve, as a function of the distance $y$ from the middle, solves the Riccati equation
+\[
+g'=2pg\coth y-(p-1)g^2-(p+1),
+\]
+and that a barrier argument on this equation shows $g$ to be concave.
+
+Section~\ref{sec:statements} states the results, and Section~\ref{sec:crit} gives the criterion that turns concavity into a graph. The proofs for large dimensions, for orders two and three, for large orders and for four qubits are in Sections~\ref{sec:large}--\ref{sec:qubits}. Single states are compared with averages in Section~\ref{sec:single}, noisy states are treated in Section~\ref{sec:noise}, and Section~\ref{sec:exp} says what an experiment would see. The table of notation at the end lists the notation.
+
+The answer depends on how the dimensions and the order compare. Figure~\ref{fig:curves} shows the R\'enyi analogues of the Page curve. They lie below $\min(x,L-x)$ near the middle, the more so for larger orders. Our results say that in large dimensions every one of them is compatible with a graph, and that in small dimensions large orders are not.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.75\linewidth]{fig/curves.pdf}
+\caption{Large dimension R\'enyi entropies of a region of a random state of $12$ qubits.}\label{fig:curves}
+\end{figure}
+
+\section{Statements}\label{sec:statements}\label{ntsec:2}
+
+\phantomsection\label{nt:nD}There are $n+1$ parties, numbered $0,\dots,n$, with dimensions $d_i\ge2$, and $D=\prod_id_i$. The state $\Psi$ is a unit vector in $\bigotimes_i\mathbb C^{d_i}$ chosen from the uniform measure. \phantomsection\label{nt:R}For a set $R$ of parties let $\rho_R$ be the reduced state, $d_R=\prod_{i\in R}d_i$, \phantomsection\label{nt:xR}$x_R=\ln d_R$ and $L=\ln D$. \phantomsection\label{nt:Sp}For $p>0$, $p\ne1$, put
+\[
+S_p(R)=-\frac1{p-1}\ln\E\Tr\rho_R^p .
+\]
+It vanishes on the empty set and takes the same value on $R$ and on its complement. A function of $R$ with these two properties is called holographic if it is the minimal cut function of a graph with non-negative weights whose boundary vertices are the parties. This is the same as satisfying every holographic entropy inequality~\cite{BNOSSW15}. One of the parties may be an environment that is never observed, so the statements cover random mixed states as well.
+
+For $p>0$, $p\ne1$, and \phantomsection\label{nt:y}$y\ge0$ let
+\phantomsection\label{nt:Pp}\begin{equation}\label{eq:P}
+P_p(y)=e^{(p-1)y}\,{}_2F_1\big(1-p,-p;2;e^{-2y}\big).
+\end{equation}
+\phantomsection\label{nt:N}For an integer $p$ this is the polynomial $\sum_{k=1}^pN(p,k)\,e^{(p+1-2k)y}$ with the Narayana numbers $N(p,k)=\frac1p\binom pk\binom p{k-1}$, which count the planar terms in the moments of a Wishart matrix~\cite{MP67,ColNec16}. Let
+\phantomsection\label{nt:Fp}\begin{equation}\label{eq:F}
+F_p(x)=\frac{\ln P_p(L/2)-\ln P_p(L/2-x)}{p-1},\qquad0\le x\le L/2.
+\end{equation}
+
+\begin{thm}[every order, large dimensions]\label{thm:large}
+For every real $p>0$, $p\ne1$, and all dimensions, the function $R\mapsto F_p(\min(x_R,L-x_R))$ is holographic.
+\end{thm}
+
+Since the cone is closed, the limits of $F_p$ as $p\to0$, which is $x$, and as $p\to1$, the large dimension form of Page's curve, are holographic as well.
+
+\begin{cor}\label{cor:near}
+For every integer $p\ge2$ \phantomsection\label{nt:Kp}there is a constant $K_p$ with $|S_p(R)-F_p(\min(x_R,L-x_R))|\le K_p/D$ for all dimensions and all $R$. So the vector $S_p$ is within $K_p/D$ of the holographic cone.
+\end{cor}
+
+\begin{cor}[typical states]\label{cor:typical}
+Fix the number of parties and an integer $p\ge2$. With probability tending to one as $D\to\infty$, the numbers $-\frac1{p-1}\ln\Tr\rho_R^p$ differ from $F_p(\min(x_R,L-x_R))$ by $o(1)$ for all $R$ at once.
+\end{cor}
+
+An error of size $o(1)$ does not decide an inequality that is saturated or nearly saturated, and many are: far from the middle of the Page curve the monogamy combination is close to zero. Corollary~\ref{cor:typical} says that the typical vector is close to the cone and not that it lies in it.
+
+\begin{thm}[orders up to $44$]\label{thm:two}
+For every integer $2\le p\le44$, any number of parties and all dimensions, $S_p$ is holographic. For four qubits $S_{45}$ is not.
+\end{thm}
+
+\begin{thm}[large orders]\label{thm:order}
+Let $n=3$, name the parties $A,B,C$ and $O$, and put
+\phantomsection\label{nt:Om}\begin{equation}\label{eq:M}
+\Omega_p=S_p(AB)+S_p(AC)+S_p(BC)-S_p(A)-S_p(B)-S_p(C)-S_p(ABC).
+\end{equation}
+Then
+\[
+\lim_{p\to\infty}\frac{(p-1)\,\Omega_p}{\ln p}=-(d_A-1)(d_B-1)(d_C-1)(d_O-1).
+\]
+In particular the monogamy of mutual information, $\Omega_p\ge0$, fails for all sufficiently large $p$.
+\end{thm}
+
+\begin{thm}[four qubits]\label{thm:qubits}
+Let $d_A=d_B=d_C=d_O=2$. For integers $p\ge2$, the function $S_p$ is holographic if and only if $p\le44$.
+\end{thm}
+The moments continue analytically in $p$, and numerically the boundary for real orders is $p=44.724$: below it all the inequalities hold for four qubits, above it monogamy fails.
+
+\section{A criterion for functions of the dimension}\label{sec:crit}\label{ntsec:3}
+
+All entropies here depend on $R$ only through $d_R$. The following is the continuum form of the criterion of~\cite{CSWZ24,CS22,FHC22} for entropies that depend only on the size of a region; we include its short proof. Only the half that rests on explicit graphs is used.
+
+\begin{prop}\label{prop:weighted}
+Let the parties have weights $x_i>0$ with $\sum_ix_i=L$, put $x_R=\sum_{i\in R}x_i$, and let $S(R)=F(\min(x_R,L-x_R))$, where $F$ is three times continuously differentiable on $[0,L/2]$ and $F(0)=0$. If $u(x)=F(x)/x$ is non-increasing and concave on $(0,L/2]$ and $F'(L/2)\ge0$, then $S$ is holographic.
+\end{prop}
+\begin{proof}
+\phantomsection\label{nt:u}For $0\le\ell\le L/2$ let $f_\ell(x)=x\,(L-\max(x,\ell))$ (Figure~\ref{fig:flower}). Then $u(x)=\int_{[0,L/2]}(L-\max(x,\ell))\,d\mu(\ell)$ for $0<x\le L/2$, where $\mu$ has the mass $-u'(0)$ at $0$, the density $-u''$ inside and the mass $2F'(L/2)/L$ at $L/2$. These are non-negative. Both sides have the derivative $u'(x)$, and they agree at $L/2$ because the total mass of $\mu$ is $-u'(L/2)+2F'(L/2)/L=2u(L/2)/L$. So $F=\int f_\ell\,d\mu(\ell)$, and it is enough to treat one $f_\ell$. Cut the parties into small equal pieces, $m_i$ of them in party $i$ with $\varepsilon m_i\to x_i$, and let $V=\sum_im_i$. The symmetrised flower graphs of~\cite{CS22,FHC22}, suitably weighted, give $v\le V/2$ pieces the entropy $\varepsilon v\,(\varepsilon V-\max(\varepsilon v,\varepsilon k))$ for any integer $k\le V/2$; take $\varepsilon k\to\ell$. Grouping pieces into parties keeps a function holographic, and as $\varepsilon\to0$ the result tends to $f_\ell(\min(x_R,L-x_R))$. The cone is closed and convex.
+\end{proof}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.75\linewidth]{fig/flower.pdf}
+\caption{The functions $f_\ell$ from which every $F$ in Proposition~\ref{prop:weighted} is built.}\label{fig:flower}
+\end{figure}
+
+\section{Every order in large dimensions}\label{sec:large}\label{ntsec:4}
+
+\subsection{A differential equation}
+\phantomsection\label{nt:g}Fix $p>0$, $p\ne1$, write $P=P_p$ and let
+\[
+g=\frac{P'}{(p-1)P}.
+\]
+By~\eqref{eq:F}, $F_p'(x)=g(L/2-x)$.
+
+\begin{lem}\label{lem:ode}
+For $y>0$ one has $P''-2p\coth y\,P'+(p^2-1)P=0$, hence
+\begin{equation}\label{eq:riccati}
+g'=2pg\coth y-(p-1)g^2-(p+1).
+\end{equation}
+Moreover $g$ is continuous on $[0,\infty)$ with $g(0)=0$, $0<g(y)<1$ for $y>0$, and $g(y)\to1$ as $y\to\infty$.
+\end{lem}
+\begin{proof}
+Let $t=e^{-2y}$ and $H(t)={}_2F_1(1-p,-p;2;t)$. Then $t(1-t)H''+2(1+(p-1)t)H'-p(p-1)H=0$~\cite[\S15.10]{DLMF}. Substituting $P=e^{(p-1)y}H(t)$ and using $\coth y=(1+t)/(1-t)$ turns the left side of the first equation into $4te^{(p-1)y}/(1-t)$ times the hypergeometric operator, which vanishes. Dividing by $P$ and using $P''/P=(\ln P)''+(\ln P)'^2$ gives~\eqref{eq:riccati}.
+
+By Euler's transformation~\cite[15.8.1]{DLMF} $H'(t)=\frac{p(p-1)}2(1-t)^{2p}\,{}_2F_1(p+1,p+2;3;t)$, so $H'/(p-1)>0$ for $t<1$. Thus $H$ is monotone, and it is positive since $H(0)=1$ and $H(1)=\Gamma(2p+1)/(\Gamma(p+1)\Gamma(p+2))>0$ by Gauss's summation~\cite[15.4.20]{DLMF}. Since $g=1-2tH'/((p-1)H)$, we get $g<1$ and $g\to1$. At $t=1$ the same summation gives $H'(1)/H(1)=(p-1)/2$, so $g(0)=0$. Finally, at a zero $y>0$ of $g$ the equation~\eqref{eq:riccati} gives $g'=-(p+1)<0$. If $g(y_1)\le0$ for some $y_1>0$, then, as $g\to1$, there would be a zero $y_2\ge y_1$ with $g'(y_2)\ge0$. So $g>0$.
+\end{proof}
+
+Figure~\ref{fig:slopes} shows $g$ for several orders. As $p\to\infty$ it tends to $\tanh(y/2)$, the slope obtained from the largest eigenvalue, and at $p=2$ it equals $\tanh y$.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.75\linewidth]{fig/slopes.pdf}
+\caption{The slope $g_p(y)$; $y=0$ is the middle of the Page curve.}\label{fig:slopes}
+\end{figure}
+
+\subsection{Concavity}
+
+\begin{prop}\label{prop:concave}
+$g$ is concave and non-decreasing on $[0,\infty)$.
+\end{prop}
+\begin{proof}
+\phantomsection\label{nt:CSw}Let $y>0$ and put $C=\coth y>1$, $S=C^2-1$ and $w=(p-1)g/p$. Differentiating~\eqref{eq:riccati} gives
+\begin{equation}\label{eq:second}
+g''=2p\,\big[g'(C-w)-gS\big].
+\end{equation}
+\phantomsection\label{nt:cubic}Inserting~\eqref{eq:riccati} for $g'$ and $g=pw/(p-1)$ turns this into $g''=\frac{2p}{p-1}\,\psi(w)$ with the cubic
+\[
+\psi(w)=\big(p^2w(2C-w)-p^2+1\big)(C-w)-pwS .
+\]
+Its leading coefficient is $p^2>0$, and $\psi(C)=-pCS<0$. Note that $C-w>0$. Where $\psi(w)=0$, equation~\eqref{eq:riccati} reads
+\[
+\frac{dw}{dy}=\frac{p^2w(2C-w)-p^2+1}p=\frac{wS}{C-w},
+\]
+and differentiating $\psi(w)$ in $y$ with $w$ moving at this speed and $dC/dy=-S$ gives, after using $\psi(w)=0$,
+\begin{equation}\label{eq:barrier}
+\frac{d}{dy}\psi=\frac{pwS}{(C-w)^2}\,q(w),\qquad q(w)=2Cw^2-(3C^2+1)w+2C.
+\end{equation}
+We show that if $g''>0$ at some $y_0$, then $g''>0$ for all $y>y_0$.
+
+\emph{The case $p<1$.} Here $w<0$. Since $\psi(0)=(1-p^2)C>0$, the cubic has exactly one negative root $r_0$, the other two lying in $(0,C)$ and beyond $C$, and for $w<0$ we have $\psi(w)<0$ exactly when $w<r_0$. As $p/(p-1)<0$, this says that $g''>0$ exactly when $w<r_0$. At a point where $w=r_0$ we have $q(w)>0$, so~\eqref{eq:barrier} is negative. Since $\psi$ increases through $r_0$, this says that $w-r_0$ has a negative derivative at each of its zeros. So once $w<r_0$, it stays below $r_0$.
+
+\emph{The case $p>1$.} Here $0<w<(p-1)/p$ and
+\begin{gather*}
+\psi(0)=-(p^2-1)C<0,\qquad\psi\Big(\frac{p-1}p\Big)=(p-1)(2p-1)(C-1)^2>0 .
+\end{gather*}
+\phantomsection\label{nt:roots}So $\psi$ has three simple roots $r_1<r_2<r_3$ with $r_1\in\big(0,\frac{p-1}p\big)$, $r_2\in\big(\frac{p-1}p,C\big)$ and $r_3>C$ (Figure~\ref{fig:cubic}). Since $w<(p-1)/p<r_2$, we have $g''>0$ exactly when $w>r_1$.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.75\linewidth]{fig/cubic.pdf}
+\caption{The cubic $\psi$ for $p=5$. The dotted line is $(p-1)/p$; the dots are roots.}\label{fig:cubic}
+\end{figure}
+
+We need the sign of~\eqref{eq:barrier} at $w=r_1$. \phantomsection\label{nt:rho}Let $\rho$ be the smaller root of $q$. It lies in $(0,1)$, and $q>0$ on $[0,\rho)$. We claim $r_1<\rho$. If $\rho\ge(p-1)/p$ this is clear. If $\rho<(p-1)/p$ it is enough to show $\psi(\rho)>0$, since then $\rho$, which is below $r_2$, lies above $r_1$. Set $\sigma=C-\rho\in(0,C)$. The equation $q(\rho)=0$ reads $2C\sigma^2=S(C+\sigma)$, and
+\[
+\psi(\rho)=\sigma\,(S-\sigma^2)\,p^2-S(C-\sigma)\,p+\sigma,\qquad S-\sigma^2=\frac{S(C-\sigma)}{2C}>0 .
+\]
+This is a quadratic in $p$ with its vertex at $C/\sigma$. Our case means $p>p_0=1/(1-\rho)$. Now $p_0\ge C/\sigma$, because this is equivalent to $\sigma\le C$. So the quadratic increases for $p\ge p_0$, and at $p=p_0$, where $\rho=(p_0-1)/p_0$, it equals $(p_0-1)(2p_0-1)(C-1)^2>0$ (Figure~\ref{fig:quadratic}). This proves $r_1<\rho$.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.75\linewidth]{fig/quadratic.pdf}
+\caption{$\psi(\rho)$ as a function of $p$, for three values of $y$. It is positive and increasing from $p(1-\rho)=1$ on.}\label{fig:quadratic}
+\end{figure}
+
+Hence $q(r_1)>0$, and~\eqref{eq:barrier} is positive where $w=r_1$. Because $\psi$ increases through its root $r_1$, this says that $w-r_1$ has a positive derivative at each of its zeros. So once $w>r_1$, it stays above $r_1$.
+
+\emph{Conclusion.} Suppose $g''(y_0)>0$. Then $g''>0$ for all $y>y_0$, so by~\eqref{eq:second} $g'(C-w)>gS>0$ there. Thus $g'$ is positive and increasing and $g$ grows without bound, which contradicts $g<1$. Therefore $g''\le0$ on $(0,\infty)$, and by continuity $g$ is concave on $[0,\infty)$.
+
+A concave function with a negative derivative somewhere tends to $-\infty$. Since $g\to1$, $g$ is non-decreasing.
+\end{proof}
+
+Figure~\ref{fig:phase} shows the three curves of the proof, and Figure~\ref{fig:second} the second derivative.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.75\linewidth]{fig/phase.pdf}
+\caption{For $p=5$: the solution $w$ stays below $r_1$, which stays below $\rho$.}\label{fig:phase}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.75\linewidth]{fig/second.pdf}
+\caption{$g_p''$ is negative for every order shown.}\label{fig:second}
+\end{figure}
+
+\subsection{Proofs of the statements}
+
+\begin{proof}[Proof of Theorem~\ref{thm:large}]
+For $p<\frac12$ the derivative $g'$ is unbounded at $0$, so we move away from the middle. For $\delta>0$ let
+\[
+F(x)=\frac{\ln P(L/2+\delta)-\ln P(L/2+\delta-x)}{p-1},\qquad0\le x\le L/2.
+\]
+It is smooth, $F(0)=0$, $F'(x)=g(L/2+\delta-x)$, so $F'(L/2)=g(\delta)>0$, and by Proposition~\ref{prop:concave} $F''\le0$ and $F'''\le0$. Hence $F(x)/x=\int_0^1F'(xs)\,ds$ is non-increasing and concave, and Proposition~\ref{prop:weighted} applies with $x_i=\ln d_i$. As $\delta\to0$, $F$ tends to $F_p$, and the cone is closed.
+\end{proof}
+
+Figure~\ref{fig:ratio} shows $F(x)/x$. Minus its second derivative is the density of the measure $\mu$ of Proposition~\ref{prop:weighted}, which sits near the middle of the Page curve (Figure~\ref{fig:fw}); that is where the flower graphs are needed. Figure~\ref{fig:rebuild} rebuilds $F_3$ from the $f_\ell$ numerically.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.75\linewidth]{fig/ratio.pdf}
+\caption{$F_p(x)/x$ is non-increasing and concave ($16$ qubits).}\label{fig:ratio}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.75\linewidth]{fig/flower_weights.pdf}
+\caption{The density of $\mu$ on $(0,L/2)$ for $16$ qubits.}\label{fig:fw}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.95\linewidth]{fig/rebuild.pdf}
+\caption{$F_3$ for $L=10$ and the sum of the functions $f_\ell$ with the weights $\mu$. The difference is quadrature error.}\label{fig:rebuild}
+\end{figure}
+
+\begin{proof}[Proof of Corollary~\ref{cor:near}]
+Let $a=d_R$, $b=D/a$. The moment is $\E\Tr\rho_R^p=\frac1{D(D+1)\cdots(D+p-1)}\sum_\sigma a^{\#\sigma}b^{\#(\sigma^{-1}\gamma)}$, the sum over permutations $\sigma$ of $p$ elements, where $\gamma=(1\,2\,\cdots\,p)$ and $\#$ counts the cycles of a permutation~\cite{ColNec16}. The two exponents add to $p+1-2m$ with an integer $m\ge0$, and the terms with $m=0$ sum to $\sum_kN(p,k)a^kb^{p+1-k}$. A permutation with $m>0$ and exponents $(i,j)$ contributes $a^ib^j=D^{-m}a^{i+m}b^{j+m}$, which is at most $D^{-m}$ times that sum, and there are at most $p!$ of them. So
+\[
+\E\Tr\rho_R^p=D^{-p}\sum_kN(p,k)\,a^kb^{p+1-k}\,\big(1+O_p(1/D)\big)
+\]
+uniformly in $a$. With $a=\sqrt D\,e^{-y}$, where $y$ may have either sign since $P_p$ is even for integer $p$, the main term is $D^{-(p-1)/2}P_p(y)$. Hence $S_p(R)=\frac L2-\frac{\ln P_p(y)}{p-1}+O_p(1/D)$, and the same formula at $R=\emptyset$, where $S_p=0$, shows that $\frac L2-\frac{\ln P_p(L/2)}{p-1}=O_p(1/D)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:typical}]
+Write $\Psi$ as a $d_R\times D/d_R$ matrix $X$ and let $f=(\Tr\rho_R^p)^{1/2p}$, the Schatten $2p$-norm of $X$. It is $1$-Lipschitz on the unit sphere of real dimension $2D-1$, so $\mathbb P(|f-\E f|>t)\le2e^{-cDt^2}$ with a universal $c>0$~\cite{Led01}. Since $\min(d_R,D/d_R)\le\sqrt D$, we have $f\ge D^{-1/4}$. Take $t=D^{-3/8}$: outside an event of probability $2e^{-cD^{1/4}}$ we have $f=\E f\,(1+O(D^{-1/8}))$. As $f\le1$ and $(\E f)^{2p}\ge(1+o(1))D^{-p/2}$, also $\E f^{2p}=(\E f)^{2p}(1+o(1))$. So $-\frac1{p-1}\ln\Tr\rho_R^p=S_p(R)+o(1)$, and Corollary~\ref{cor:near} finishes.
+\end{proof}
+
+\section{Orders up to $44$ in every dimension}\label{sec:two}\label{ntsec:5}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}]
+The last sentence is part of Theorem~\ref{thm:qubits}. Orders $2$ and $3$ can be done by hand and show the method.
+
+\emph{Orders $2$ and $3$.} With $a=d_R$ and $b=D/a$,
+\[
+\E\Tr\rho_R^2=\frac{a+b}{D+1},\qquad\E\Tr\rho_R^3=\frac{a^2+b^2+3D+1}{(D+1)(D+2)} .
+\]
+\phantomsection\label{nt:h}So $S_p(R)=F(x_R)$ with $F(0)=0$, and with $a=\sqrt D\,e^{-y}$, $y=\frac L2-x$, one finds $F'(x)=h(y)$, where $h=\tanh y$ for $p=2$ and
+\[
+h=\frac{2\sinh2y}{2\cosh2y+k},\qquad k=3+\frac1D,
+\]
+for $p=3$. In both cases $h(0)=0$ and $h$ is increasing and concave on $y\ge0$. For $p=3$, with $C=\cosh2y$,
+\[
+h'=\frac{8+4kC}{(2C+k)^2},\qquad h''=\frac{4(k^2-8-2kC)}{(2C+k)^3}\,2\sinh2y\le0,
+\]
+since $k\le4$. So $F'(L/2)=0$, $F''\le0$ and $F'''\le0$, and Proposition~\ref{prop:weighted} applies as before.
+
+\emph{The general order.} \phantomsection\label{nt:CQ}Put $m=d_R$, $n=D/m$ and $C_p=\E\Tr(GG^\dagger)^p$, where $G$ is an $m\times n$ matrix of standard complex Gaussians. Then $\E\Tr\rho_R^p=C_p/(D(D+1)\cdots(D+p-1))$, and by Haagerup and Thorbj\o rnsen~\cite{HT03}
+\[
+(p+2)\,C_{p+1}=(2p+1)(m+n)\,C_p+(p-1)\big(p^2-(m-n)^2\big)C_{p-1},
+\]
+with $C_1=D$ and $C_2=D(m+n)$. Since $(m-n)^2=(m+n)^2-4D$, each $C_p/D$ is a polynomial in $m+n$ and $D$. Now $m+n=2\sqrt D\cosh y$. With $C=\cosh2y$ it follows that
+\[
+\E\Tr\rho_R^p=c\,R_p(C),\qquad R_p(C)=(C+1)^{\eta/2}\,Q_p(C,1/D),
+\]
+where $c$ does not depend on $R$, $\eta$ is $1$ for even $p$ and $0$ for odd $p$, and $Q_p$ is a polynomial. So $S_p(R)=F(x_R)$ with $F'(x)=h(y)$ and
+\[
+h(y)=\frac2{p-1}\,\sinh2y\,f(\cosh2y),\qquad f=\partial_C\ln R_p .
+\]
+Differentiating twice shows that $h''\le0$ for $y\ge0$ exactly when
+\begin{equation}\label{eq:N}
+N_p=f+3Cf'+(C^2-1)f''\le0\qquad(C\ge1).
+\end{equation}
+Let $B$ be the denominator of $f$, that is $Q_p$ for odd $p$ and $(C+1)Q_p$ for even $p$. It is positive, and $N_pB^3$ is a polynomial. Put $C=1+w$ and $1/D=r/(24(1+r))$. In exact rational arithmetic, for every $p\le44$, all coefficients of the resulting polynomial in $w$ and $r$ are zero or negative. Hence~\eqref{eq:N} holds for all $D\ge24$. So $h$ is concave; it is bounded, hence non-decreasing, and $h(0)=0$. Proposition~\ref{prop:weighted} applies.
+
+\emph{Dimensions below $24$.} There, four or more parties (counting the purifier) means four qubits, which is Theorem~\ref{thm:qubits}. With two parties there is nothing to prove. With three, the holographic inequalities are the three forms of subadditivity, and for the dimensions $(2,2,2)$, $(2,2,3)$, $(2,2,4)$, $(2,2,5)$ and $(2,3,3)$ these were checked in exact arithmetic for all $p\le44$.
+\end{proof}
+
+Figure~\ref{fig:fintwo} compares the exact values with the large dimension curves, and Figure~\ref{fig:three} shows how little $h$ depends on $D$.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.95\linewidth]{fig/finite_two.pdf}
+\caption{Orders $2$ and $3$ for $n=4,8,12$ qubits: exact values (dots) and $F_p$ (lines).}\label{fig:fintwo}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.75\linewidth]{fig/three_h.pdf}
+\caption{$F'$ for order $3$ at four total dimensions, and for order $2$.}\label{fig:three}
+\end{figure}
+
+Above order $44$ the theorem fails for four qubits, and the condition $F'''\le0$ fails for more dimensions as the order grows (Figure~\ref{fig:fail}). Its failure does not by itself violate an inequality.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.85\linewidth]{fig/finite_fail.pdf}
+\caption{Dark: orders and total dimensions at which $F'''\le0$ fails somewhere on $[0,L/2]$, computed from the exact moments on a grid.}\label{fig:fail}
+\end{figure}
+
+\section{Large orders in fixed dimensions}\label{sec:order}\label{ntsec:6}
+
+\begin{lem}\label{lem:decay}
+Let $m=d_R$ and $m'=D/m$, both at least $2$. Then $\E\Tr\rho_R^p=c\,p^{-(m-1)(m'-1)}(1+o(1))$ as $p\to\infty$, with a constant $c>0$.
+\end{lem}
+\begin{proof}
+We may take $m\le m'$. The eigenvalues $\lambda_i$ of $\rho_R$ have a density proportional to $\prod_i\lambda_i^{m'-m}\prod_{i<j}(\lambda_i-\lambda_j)^2$ on the simplex~\cite{LP88}, and $\E\Tr\rho_R^p=m\,\E\lambda_1^p$. Only the region where $\lambda_1$ is near $1$ matters, since the rest contributes exponentially little. Put $\lambda_1=1-\varepsilon$ and $\lambda_i=\varepsilon\nu_i$ for $i\ge2$, with $\sum\nu_i=1$. The factor $\prod_{i\ge2}\lambda_i^{m'-m}$ gives $\varepsilon^{(m-1)(m'-m)}$, the differences among the small eigenvalues give $\varepsilon^{(m-1)(m-2)}$, the volume gives $\varepsilon^{m-2}\,d\varepsilon$, and the remaining factors tend to constants. The exponents add to $(m-1)(m'-1)-1$. So $\varepsilon$ has a density $c'\varepsilon^{k-1}(1+O(\varepsilon))$ with $k=(m-1)(m'-1)$, and Watson's lemma~\cite[\S2.3]{DLMF} gives $\E(1-\varepsilon)^p\sim c'\,\Gamma(k)\,p^{-k}$.
+\end{proof}
+
+Figure~\ref{fig:decay} shows the limit of Lemma~\ref{lem:decay} for four qubits.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.95\linewidth]{fig/moment_decay.pdf}
+\caption{$p^{(m-1)(m'-1)}\,\E\Tr\rho^p$ for four qubits.}\label{fig:decay}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:order}]
+By Lemma~\ref{lem:decay}, the limit \phantomsection\label{nt:kap}$\kappa(R)$ of $(p-1)S_p(R)/\ln p$ exists, and $\kappa(R)=(d_R-1)(D/d_R-1)=D+1-d_R-D/d_R$. This formula also gives $0$ on the empty set, so the limit of $(p-1)\Omega_p/\ln p$ is $\sum_{R\subseteq\{A,B,C\}}(-1)^{|R|}\kappa(R)$. The constant $D+1$ cancels, $\sum_R(-1)^{|R|}d_R=\prod(1-d_i)$ and $\sum_R(-1)^{|R|}D/d_R=D\prod(1-1/d_i)$, the products over $A,B,C$. With $D=d_Od_Ad_Bd_C$ the total is $-(d_O-1)\prod_{i\in\{A,B,C\}}(d_i-1)$.
+\end{proof}
+
+The same computation for $n$ observed parties gives
+\[
+\lim_{p\to\infty}\frac{p-1}{\ln p}\sum_{R\subseteq\{1,\dots,n\}}(-1)^{|R|}S_p(R)=-\big(d_0+(-1)^n\big)\prod_{i=1}^n(d_i-1),
+\]
+so at large order these alternating sums have a fixed sign. As a function of $x=\ln d_R$ the limit $\kappa$ makes $\kappa/x$ convex, where Proposition~\ref{prop:weighted} asks for concavity (Figure~\ref{fig:limit}).
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.75\linewidth]{fig/limit_exponents.pdf}
+\caption{$\kappa(k)/k$ for a region of $k$ of $n$ qubits, divided by its value at $k=1$. It is convex.}\label{fig:limit}
+\end{figure}
+
+\section{Four qubits}\label{sec:qubits}\label{ntsec:7}
+
+\phantomsection\label{nt:s12}For four qubits a region has one, two or three qubits, and $S_p$ depends only on that number. There are two kinds of holographic inequality on four parties, subadditivity and monogamy. With $s_1$ and $s_2$ the order $p$ entropies of one and of two qubits, they amount to $s_2\le2s_1$ and $3s_2\ge4s_1$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:qubits}]
+The moments of an $a\times b$ random state are given by~\cite{HSS92,HT03}
+\begin{equation}\label{eq:hss}
+\begin{gathered}
+\E\Tr\rho^p=\frac{C_p}{D(D+1)\cdots(D+p-1)},\\
+C_p=\frac1p\sum_{j=1}^{a}(-1)^{j-1}\frac{[a-j+1]_p\,[b-j+1]_p}{(j-1)!\,(p-j)!},
+\end{gathered}
+\end{equation}
+where $[z]_p=z(z+1)\cdots(z+p-1)$ and $D=ab$. For fixed $a$ and $b$ this is a rational function of $p$. Let $T_1$ and $T_2$ be these functions for $(a,b)=(2,8)$ and $(4,4)$. Then $3s_2\ge4s_1$ is equivalent to $T_1(p)^4\ge T_2(p)^3$, and $s_2\le2s_1$ to $T_2(p)\ge T_1(p)^2$. Exact rational arithmetic shows that both hold for $p=2,\dots,44$. Clearing the positive denominators in $T_2^3-T_1^4$ leaves a polynomial of degree $61$ in $p$; after the substitution $p=45+q$ all its coefficients are non-negative and the constant one is positive. So $T_2(p)^3>T_1(p)^4$ for every $p\ge45$. The computation is in \texttt{renyi\_certificate.py}.
+\end{proof}
+
+Figures~\ref{fig:qe}--\ref{fig:ql} show the two entropies, the monogamy combination, the ratio $s_2/s_1$, which must be at least $4/3$, and the approach to the limit of Theorem~\ref{thm:order}, which is slow.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.75\linewidth]{fig/qubit_entropies.pdf}
+\caption{Four qubits: $s_1$ and $s_2$ as functions of the order.}\label{fig:qe}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.75\linewidth]{fig/qubit_mmi.pdf}
+\caption{Four qubits: $\Omega_p=3s_2-4s_1$ changes sign between $p=44$ and $p=45$.}\label{fig:qm}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.75\linewidth]{fig/qubit_ratio.pdf}
+\caption{Four qubits: $s_2/s_1$ crosses $4/3$ and tends to $9/7$.}\label{fig:qr}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.75\linewidth]{fig/qubit_limit.pdf}
+\caption{Four qubits: $(p-1)\Omega_p/\ln p$ moves towards $-1$ and is still far from it at $p=3000$.}\label{fig:ql}
+\end{figure}
+
+\subsection{More qubits and larger systems}
+For $n$ qubits every region has an entropy depending only on its size, and the criterion of~\cite{CSWZ24} decides exactly whether $S_p$ is holographic. In floating point, from exact moments, the first failing order for $n=4,\dots,12$ qubits is $45$, $68$, $97$, $147$, $213$, $326$, $474$, $730$, $1064$ (Figure~\ref{fig:thr}), and for each $n\le8$ every order from there up to $3000$ fails. For four parties of dimension $d$ each the combination $\Omega_p$ first turns negative at $p=45$, $114$, $224$, $384$ for $d=2,\dots,5$ (Figure~\ref{fig:dims}).
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.75\linewidth]{fig/thresholds.pdf}
+\caption{The first order at which $S_p$ of $n$ qubits is not holographic.}\label{fig:thr}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.75\linewidth]{fig/dims_thresholds.pdf}
+\caption{The first order with $\Omega_p<0$ for four systems of the dimensions shown.}\label{fig:dims}
+\end{figure}
+
+\section{Averages and single states}\label{sec:single}\label{ntsec:8}
+
+Theorems~\ref{thm:two}--\ref{thm:qubits} concern the logarithm of an average moment. A single state of four qubits need not behave like it. Among $20000$ sampled states the von Neumann entropies violate monogamy for $0.22$ per cent, the order $2$ entropies for $9.6$ per cent and large orders for about $32$ per cent, while the average moment satisfies it up to order $44$ (Figures~\ref{fig:hist} and~\ref{fig:frac}). The failure at large orders in Theorem~\ref{thm:order} comes from rare states close to a product across the cut, and it says nothing about the value of $\Omega_p$ for a typical state.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.75\linewidth]{fig/state_hist.pdf}
+\caption{The monogamy combination for single random states of four qubits.}\label{fig:hist}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.75\linewidth]{fig/state_fraction.pdf}
+\caption{Fraction of $20000$ sampled states violating monogamy at each order; the dashed line is the threshold of Theorem~\ref{thm:qubits}.}\label{fig:frac}
+\end{figure}
+
+\section{Refined R\'enyi entropies}\label{sec:refined}\label{ntsec:9}
+\phantomsection\label{nt:tS}In holography the quantity with a geometric dual is not $S_p$ itself but $\widetilde S_p=p^2\partial_p\big(\frac{p-1}pS_p\big)$, the area of a brane whose tension depends on $p$~\cite{Dong16}. It is the von Neumann entropy of the state $\rho^p/\Tr\rho^p$. For random states the ordinary entropies satisfy every holographic inequality at large dimension. The refined ones do so for $p\le1$, but for large $p$ they do not even satisfy strong subadditivity.
+
+\phantomsection\label{nt:muc}Let $\mu_c$ be the Marchenko--Pastur law with ratio $c\in(0,1]$ and mean one, $Z_p=\int\lambda^p\,d\mu_c$, and $\varphi_p(c)=\ln Z_p-p\,\partial_p\ln Z_p$.
+
+\phantomsection\label{nt:Phi}For $y\ge0$ put $\Phi_p(y)=\varphi_p(e^{-2y})$ and
+\[
+\widetilde F_p(x)=x+\Phi_p(L/2-x)-\Phi_p(L/2),\qquad0\le x\le L/2.
+\]
+By the argument in the proof of Theorem~\ref{thm:refined} below, $\widetilde F_p(\min(x_R,L-x_R))$ is what $\widetilde S_p(R)$ of a random state tends to, up to $o(1)$, when $D$ grows.
+
+\begin{thm}[refined entropies up to order $1$]\label{thm:refpos}
+For every $0<p\le1$ and all dimensions, the function $R\mapsto\widetilde F_p(\min(x_R,L-x_R))$ is holographic.
+\end{thm}
+
+\phantomsection\label{nt:Zp}The proof rests on a property of the hypergeometric function $Z_p(z)={}_2F_1(1-p,-p;2;z)$. First, $Z_p(c)=\int\lambda^p\,d\mu_c$ for $0<c\le1$. Indeed, $\lambda=|1+\sqrt c\,e^{i\theta}|^2$ has the law $\mu_c$ when $\theta\in(0,\pi)$ has the density $2\sin^2\theta/(\pi\lambda)$. Expanding $(1+\sqrt c\,e^{\pm i\theta})^{p-1}$ with the coefficients $a_j=\binom{p-1}j$ gives $\int\lambda^p d\mu_c=\sum_jc^j(a_j^2-a_{j-1}a_{j+1})$, and $a_j^2-a_{j-1}a_{j+1}=\binom{p-1}j\binom pj/(j+1)$.
+
+\begin{lem}\label{lem:coeff}
+\phantomsection\label{nt:bk}For $0<p<1$ let $-\frac1p\ln Z_p(z)=\sum_{k\ge1}b_k(p)z^k$. Every $b_k(p)$ is non-negative and non-increasing in $p$.
+\end{lem}
+\begin{proof}
+First the coefficients are written as moments of the argument of $Z_p$ on the cut. Then the monotonicity of that argument is reduced to an inequality for one function of the sine and cosine.
+
+Euler's integral is
+\[
+\Gamma(1-p)\Gamma(1+p)\,Z_p(z)=\int_0^1t^{-p}(1-t)^p(1-zt)^p\,dt,\qquad z\notin[1,\infty).
+\]
+If $\operatorname{Im}z>0$, the numbers $(1-zt)^p$ lie in the sector $-\pi p<\arg<0$. So $Z_p(z)\ne0$ and $\arg Z_p(z)\in[-\pi p,0]$. Hence $f_p=-\frac1p\ln Z_p$ is analytic off $[1,\infty)$, real on $(-\infty,1)$, with $f_p(0)=0$ and $0\le\operatorname{Im}f_p\le\pi$ in the upper half plane. \phantomsection\label{nt:th}By the exponential representation theorem~\cite{AD56},
+\[
+f_p(z)=\frac1\pi\int_1^\infty\theta_p(x)\,\frac{z\,dx}{x(x-z)},\qquad\theta_p(x)=\lim_{\varepsilon\downarrow0}\operatorname{Im}f_p(x+i\varepsilon)\in[0,\pi].
+\]
+So $b_k(p)=\frac1\pi\int_0^1\theta_p(1/t)\,t^{k-1}dt\ge0$, and it is enough to show that $\theta_p(x)$ is non-increasing in $p$ for every $x>1$.
+
+Fix $x>1$ and put $c=1/x$, $v=1-c$ and $a=\pi p$. For $t>c$ and $z=x+i0$ one has $(1-zt)^p=e^{-ia}(xt-1)^p$. So $\Gamma(1-p)\Gamma(1+p)Z_p(x+i0)=A+e^{-ia}B$, where $A$ and $B$ are the integrals of $t^{-p}(1-t)^p|1-xt|^p$ over $(0,c)$ and $(c,1)$. The substitutions $t=sc$ in $A$ and $t=1-uv$ in $B$ give
+\[
+A=\frac a{\sin a}\,c^{1-p}Z_p(c),\qquad B=v^{2p+1}c^{-p}I_p,
+\]
+with
+\[
+I_p=\int_0^1j(u)^p\,du,\qquad j(u)=\frac{u(1-u)}{1-vu}.
+\]
+\phantomsection\label{nt:tau}Hence $\theta_p(x)=\omega/p$, where $\omega\in(0,a)$ is the argument of $A+e^{ia}B$, and
+\begin{equation}\label{eq:cot}
+\cot\omega=\cot a+\frac{\tau a}{\sin^2a},\qquad\tau=\frac{c\,Z_p(c)}{v^{2p+1}I_p}.
+\end{equation}
+
+The quantity $\tau$ is non-decreasing in $p$. Indeed $\ln Z_p(c)=\ln\int\lambda^pd\mu_c$ is convex in $p$, so its derivative is at least the derivative at $p=0$, which the series of $Z_p$ gives as $-\sum_{j\ge1}c^j/(j(j+1))=-1-\frac vc\ln v$. The largest value of $j$ is $(1+\sqrt c)^{-2}$, so $\partial_p\ln I_p\le-2\ln(1+\sqrt c)$. Since $-\ln(1-c)\ge c$,
+\[
+\partial_p\ln\tau\ge-1-\frac{1+c}c\ln(1-c)+2\ln(1+\sqrt c)\ge c+2\ln(1+\sqrt c)>0.
+\]
+
+Now fix $\tau\ge0$ and let $\omega(a)\in(0,a]$ be given by~\eqref{eq:cot}. The ratio $\omega(a)/a$ is non-increasing on $(0,\pi)$. To see this, differentiate: $\sin^2a\,\omega'=\sin^2\omega\,(1-\tau+2\tau a\cot a)$. With $b=a-\omega\in[0,a)$ one has $\tau=\sin a\sin b/(a\sin\omega)$, and with $\sin\omega\sin(a+b)=\sin^2a-\sin^2b$ one finds
+\[
+(\omega-a\omega')\sin^2a=\sin^2a\,\sin^2b\,\big(k(a)-k(b)\big),\qquad k(x)=\frac{x-\sin x\cos x}{\sin^2x}.
+\]
+The right side is non-negative, because $k'(x)=2(\sin x-x\cos x)/\sin^3x>0$ on $(0,\pi)$. Finally $\theta_p=\pi\omega/a$. The solution $\omega$ of~\eqref{eq:cot} decreases when $\tau$ grows, and $\tau$ does not decrease in $p$. So for $p_1<p_2$ we get $\theta_{p_2}\le\theta_{p_1}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:refpos}]
+Let $p<1$ and $f_p=-\frac1p\ln Z_p$. Then $\varphi_p=\ln Z_p-p\,\partial_p\ln Z_p=p^2\partial_pf_p$. \phantomsection\label{nt:beta}The $b_k(p)$ are polynomials in $p$, and Lemma~\ref{lem:coeff} gives
+\[
+\Phi_p(y)=-\sum_{k\ge1}\beta_k\,e^{-2ky},\qquad\beta_k=-p^2b_k'(p)\ge0.
+\]
+For $\delta>0$ let $F(x)=x+\Phi_p(L/2+\delta-x)-\Phi_p(L/2+\delta)$. Then $F(0)=0$, and with $y=L/2+\delta-x$,
+\[
+F''=-\sum_k4k^2\beta_ke^{-2ky}\le0,\qquad F'''=-\sum_k8k^3\beta_ke^{-2ky}\le0 .
+\]
+Moreover $F'(L/2)=1-\sum_k2k\beta_ke^{-2k\delta}$. The sum grows as $\delta$ decreases, and its limit is that of $-2c\,\partial_c\varphi_p(c)$ as $c\to1$. By Gauss's formula $c\,\partial_c\ln Z_p(c)\to(p-1)/2$ locally uniformly in $p$, so $c\,\partial_c\varphi_p\to(p-1)/2-p/2=-1/2$. Hence $F'(L/2)\ge0$. Now $F(x)/x=\int_0^1F'(xs)\,ds$ is non-increasing and concave, Proposition~\ref{prop:weighted} applies, and we let $\delta\to0$. The case $p=1$ follows by continuity.
+\end{proof}
+
+\begin{thm}[large orders]\label{thm:refined}
+\phantomsection\label{nt:Dp}Let $d\ge2$ and let $A,B,C,O$ have dimensions $d$, $\sqrt D/d$, $d$, $\sqrt D/d$. Let $p>0$ and
+\[
+\Delta_p=\widetilde S_p(AB)+\widetilde S_p(BC)-\widetilde S_p(B)-\widetilde S_p(ABC)
+\]
+for a Haar random state. As $D\to\infty$, $\Delta_p$ converges in probability to
+\[
+\delta_p(d)=2\big[\ln d+\varphi_p(1)-\varphi_p(d^{-2})\big],\qquad\text{and}\qquad\lim_{p\to\infty}\delta_p(d)=\ln\frac{4d}{(d+1)^2}<0 .
+\]
+\end{thm}
+\begin{proof}
+Take a region of dimension $m$ whose complement has dimension $n\ge m$, with $m/n=c$. Write the state as $G/\sqrt{\Tr GG^\dagger}$ with $G$ an $m\times n$ matrix of independent complex Gaussians, and let $\lambda_i$ be the eigenvalues of $m\rho$. Then
+\[
+\widetilde S_p=\ln\sum_i\lambda_i^p-p\,\frac{\sum_i\lambda_i^p\ln\lambda_i}{\sum_i\lambda_i^p}.
+\]
+As $m\to\infty$ the empirical law of the $\lambda_i$ tends to $\mu_c$~\cite{MP67} and the largest of them tends to $(1+\sqrt c)^2$~\cite{Geman80}, so $\widetilde S_p-\ln m\to\varphi_p(c)$. All four regions in $\Delta_p$ grow with $D$: the smaller side of $AB$ and of $BC$ has dimension $\sqrt D$, with $c=1$, and that of $B$ and of $ABC$ has dimension $\sqrt D/d$, with $c=d^{-2}$. This gives $\delta_p(d)$.
+
+For large $p$, put $\lambda_+=(1+\sqrt c)^2$. Near $\lambda_+$ the density of $\mu_c$ is $\varkappa\sqrt{\lambda_+-\lambda}\,(1+O(\lambda_+-\lambda))$ with $\varkappa=1/(\pi c^{3/4}\lambda_+)$. Laplace's method gives $Z_p=\varkappa\,\Gamma(\frac32)\lambda_+^{p+3/2}p^{-3/2}(1+O(1/p))$ and $\partial_p\ln Z_p=\ln\lambda_+-\frac3{2p}+O(p^{-2})$. Hence
+\[
+\varphi_p(c)=\ln\frac{\Gamma(\frac32)(1+\sqrt c)}{\pi c^{3/4}}-\frac32\ln p+\frac32+o(1),
+\]
+and therefore $\varphi_p(1)-\varphi_p(d^{-2})\to\ln\frac{2}{(d+1)\sqrt d}$.
+\end{proof}
+
+Here $I(A{:}C)\to0$, so monogamy of mutual information fails with the same value. For the smallest R\'enyi entropy, $S_\infty=\ln m-\ln\lambda_+$, the same combination tends to $+2\ln\frac{(d+1)^2}{4d}$, as Theorem~\ref{thm:large} requires. At $p=1$ the formula gives $2\ln d-1+d^{-2}>0$. Numerically $\delta_p(2)$ changes sign at $p=4.189$; it is $0.072$ at $p=3$, and a sample of states with $D=2^{12}$ gives $0.072\pm0.009$.
+
+\section{Noise does not break the inequalities at order two}\label{sec:noise}
+
+An experiment does not prepare a pure state. \phantomsection\label{nt:noisy}Take $V$ qubits, a uniformly random $\Psi$ on them, $D=2^V$, and the state
+\[
+\rho=(\mathcal E_1\otimes\cdots\otimes\mathcal E_V)\big(t\,\Psi\Psi^\dagger+(1-t)\,1/D\big),
+\]
+where $0<t\le1$ measures global depolarising noise and every $\mathcal E_i$ is a quantum channel on one qubit. The channels are arbitrary: they may differ from qubit to qubit and need not preserve the identity. \phantomsection\label{nt:O}The parties are built from the qubits and an environment $O$ which purifies $\rho$. We keep the notation $S_2(R)=-\ln\E\,\mathrm{Tr}\,\rho_R^2$, now for this purification, so that $S_2(R)$ again equals $S_2$ of the complement.
+
+\begin{thm}[noisy states]\label{thm:noise}
+For all $V$, all $t\in(0,1]$ and all one qubit channels, $S_2$ is holographic.
+\end{thm}
+
+\phantomsection\label{nt:alpha}For one channel put
+\[
+\alpha_i=\mathrm{Tr}\,\mathcal E_i(1/2)^2,\qquad\gamma_i=\sum_{a,b=0}^1\mathrm{Tr}\big[\mathcal E_i(|a\rangle\langle b|)\,\mathcal E_i(|b\rangle\langle a|)\big],
+\]
+and for a set $A$ of qubits let $\alpha_A$, $\gamma_A$, $\mathcal E_A$ be the products over $A$. \phantomsection\label{nt:Dt}Let $D_t=(D+1)/t^2-1\ge D$ and $r_A=\gamma_A/(2^{|A|}\alpha_A)$.
+
+The idea is that the noise on one qubit splits into two harmless pieces: a Bell pair shared with the environment, and a change in the size of that qubit, after which what is left is the curve of a pure state with a larger total dimension.
+
+\begin{lem}\label{lem:noisypurity}
+For every set $A$ of qubits,
+\[
+\E\,\mathrm{Tr}\,\rho_A^2=\alpha_A\,\frac{D_t+r_A}{D_t+1}.
+\]
+\end{lem}
+\begin{proof}
+The channels outside $A$ preserve the trace, so $\rho_A=\mathcal E_A(t\Psi_A+(1-t)1/d_A)$ with $d_A=2^{|A|}$, where $\Psi_A$ is the reduced state of $\Psi$. Since $\E\Psi_A=1/d_A$, the average of $\mathrm{Tr}\,\rho_A^2$ is $t^2\,\E\,\mathrm{Tr}\,\mathcal E_A(\Psi_A)^2+(1-t^2)\alpha_A$. \phantomsection\label{nt:F}Let $\mathbb F$ exchange two copies. From $\E(\Psi\Psi^\dagger)^{\otimes2}=(1+\mathbb F)/(D(D+1))$ one gets, on two copies of $A$, $\E\,\Psi_A^{\otimes2}=(d^2+d\,\mathbb F_A)/(D(D+1))$ with $d=D/d_A$. Now $\mathrm{Tr}\,X^2=\mathrm{Tr}\,[(X\otimes X)\mathbb F]$, and applying $\mathcal E_A^{\otimes2}$ and pairing with $\mathbb F_A$ sends $1$ to $d_A^2\alpha_A$ and $\mathbb F_A$ to $\gamma_A$. Hence $\E\,\mathrm{Tr}\,\mathcal E_A(\Psi_A)^2=(D\alpha_A+\gamma_A/d_A)/(D+1)$, and the formula follows.
+\end{proof}
+
+\begin{lem}\label{lem:channel}
+For every channel on one qubit, $1\le\gamma/(2\alpha)\le4$ and $\alpha\gamma\le2$.
+\end{lem}
+\begin{proof}
+\phantomsection\label{nt:J}Let $J=\frac12\sum_{a,b}|a\rangle\langle b|\otimes\mathcal E(|a\rangle\langle b|)$ be the Choi state on a reference qubit and the output $B$. Its marginals are $1/2$ and $J_B=\mathcal E(1/2)$, and $\alpha=\mathrm{Tr}\,J_B^2$, $\gamma=4\,\mathrm{Tr}\,J^2$. The inequality $J\le2\,(1\otimes J_B)$ gives $\mathrm{Tr}\,J^2\le2\,\mathrm{Tr}\,J_B^2$, and the Cauchy--Schwarz inequality over the reference gives $\mathrm{Tr}\,J_B^2\le2\,\mathrm{Tr}\,J^2$. This is the first claim.
+
+\phantomsection\label{nt:z}For the second let $z/2$ be the smaller eigenvalue of $J_B$, so that $\alpha=\frac12\big(1+(1-z)^2\big)$. Write $\mathcal E(X)=\mathrm{Tr}_E\,WXW^\dagger$ with an isometry $W$ from the qubit into $B\otimes E$, and let $\Pi=WW^\dagger$, a projector of rank $2$. The state $J$ is the marginal of the pure state $2^{-1/2}\sum_a|a\rangle W|a\rangle$, so $\mathrm{Tr}\,J^2=\mathrm{Tr}\,J_E^2$ with $J_E=\frac12\mathrm{Tr}_B\Pi$. Take a basis $|0\rangle,|1\rangle$ of $B$ in which $J_B$ is diagonal, $\langle1|J_B|1\rangle=z/2$, and put $W_b=\langle b|W$ and $Y_b=W_bW_b^\dagger$. Then $J_E=\frac12(Y_0+Y_1)$, $\mathrm{Tr}\,Y_1=z$ and $W_0^\dagger W_0+W_1^\dagger W_1=1$. So $Y_1$ has the non-zero spectrum of $G=W_1^\dagger W_1$ and $Y_0$ that of $1-G$, two operators on the qubit. Therefore $\mathrm{Tr}\,Y_0^2+\mathrm{Tr}\,Y_1^2=2-2z+2\,\mathrm{Tr}\,G^2\le2-2z+2z^2$. Also $\mathrm{Tr}\,Y_0Y_1\le\mathrm{Tr}\,Y_1=z$, because $Y_0\le1$. Adding, $\mathrm{Tr}\,(Y_0+Y_1)^2\le2+2z^2$, that is $\mathrm{Tr}\,J^2\le\frac12(1+z^2)$. Hence
+\[
+\alpha\gamma\le\big(1+(1-z)^2\big)(1+z^2)=2-z(1-z)(z^2-z+2)\le2.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:noise}]
+\phantomsection\label{nt:nu}Put $x_i=\frac12\ln\frac{\gamma_i}{2\alpha_i}$ and $\nu_i=-\frac12\ln\frac{\alpha_i\gamma_i}2$. By Lemma~\ref{lem:channel}, $0\le x_i\le\ln2$ and $\nu_i\ge0$. Let $L_t=\ln D_t$, give the qubit $i$ the weight $x_i$ and $O$ the weight $L_t-\sum_ix_i\ge0$. Lemma~\ref{lem:noisypurity} says that for a set $A$ of qubits
+\[
+S_2(A)=F(x_A)+\sum_{i\in A}\nu_i,\qquad F(x)=\ln\frac{D_t+1}{e^x+D_te^{-x}}.
+\]
+Both terms extend to sets containing $O$ through the complement. For the first, $F(x)=F(L_t-x)$, so it is $F(\min(x_R,L_t-x_R))$. Here $F(0)=0$ and $F'(x)=\tanh(L_t/2-x)$, which on $[0,L_t/2]$ is non-negative, decreasing and concave. So $F(x)/x=\int_0^1F'(sx)\,ds$ is decreasing and concave, and Proposition~\ref{prop:weighted} applies (parties of weight zero by closedness). The second term is the cut function of the graph which joins every qubit $i$ to $O$ by an edge of weight $\nu_i$. A sum of holographic functions is holographic, and it stays so when qubits are grouped into parties.
+\end{proof}
+
+The same argument covers sites of any dimensions $d_i$ whose channels preserve the identity: then $\alpha_i=1/d_i$, $1\le\gamma_i\le d_i^2$, one takes $x_i=\frac12\ln\gamma_i$ and $\nu_i=\ln(d_i/\sqrt{\gamma_i})$, and $D=\prod_id_i$. For channels on large sites which move the identity, $\nu_i$ can be negative, as for a channel which resets a site of dimension $100$ with probability one half, and the splitting into two graphs is lost; in a numerical test on equal sites we saw no violation there either. Averages of this kind are routine second moment computations; the point here is that the resulting vector never leaves the cone. So noise of this product form cannot make the average purities of random states violate a holographic inequality. Noise which is correlated between qubits is not covered.
+
+\section{What can be measured}\label{sec:exp}\label{ntsec:10}
+
+The quantity in Theorems~\ref{thm:two} and~\ref{thm:qubits} is the one an experiment obtains by preparing many random states, estimating $\Tr\rho_R^p$ for each and averaging before taking the logarithm. \phantomsection\label{nt:Mp}For four qubits write $M_p$ for the combination $\Omega_p=3s_2-4s_1$ of average moments. At order $2$ the prediction is
+\[
+M_2=3\ln\frac{17}8-4\ln\frac{17}{10}=\ln\frac{10000}{8704}\approx0.139,
+\]
+and at order $3$ it is about $0.071$. A recipe on present hardware is as follows. Apply layers of random two qubit gates on a ring of four qubits; in simulation six layers already reach the value for uniformly random states (Figure~\ref{fig:circ}). Estimate the purities of the four single qubits and of three pairs by randomized measurements~\cite{Brydges19} or classical shadows~\cite{HKP20}. Average over circuits and form $M_2$. A hundred circuits bring the error from the choice of circuit to about $0.01$, an order of magnitude below the value (Figure~\ref{fig:shots}); the error from the finite number of measurement shots comes on top and depends on the protocol. A product of two entangled pairs, which is what one layer prepares, gives $M_2=0$ and serves as a check of the analysis.
+
+With noise the state of the four qubits is mixed, and the purity of three of them is no longer that of the fourth. The combination to form is then $3s_2-3s_1-s_3$, with \phantomsection\label{nt:sk}$s_k$ taken from the average purity of $k$ qubits and $s_3$ measured. Suppose \phantomsection\label{nt:eta}every qubit is depolarised so that a fraction $\eta$ of its Bloch vector is kept, after global depolarising with parameter $t$. By Lemma~\ref{lem:noisypurity}, with $r=1+3\eta^2$ and $D_t=17/t^2-1$,
+\[
+3s_2-3s_1-s_3=\ln\frac{(D_t+r)^3\,(D_t+r^3)}{(D_t+r^2)^3\,(D_t+1)} .
+\]
+It is non-negative, as Theorem~\ref{thm:noise} requires, and it tends to $M_2$ as $\eta,t\to1$. The shortcut $3s_2-4s_1$, which is right for pure states, instead grows with the noise up to $\ln4$ (Figure~\ref{fig:noisy}).
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.75\linewidth]{fig/noisy.pdf}
+\caption{Four qubits with depolarising noise on each, $t=1$: the combination with $s_3$ measured, and the shortcut for pure states.}\label{fig:noisy}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.75\linewidth]{fig/circuits.pdf}
+\caption{$M_2$ from average purities after brickwork circuits of random two qubit gates.}\label{fig:circ}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.75\linewidth]{fig/shots.pdf}
+\caption{Standard error of $M_2$ and $M_3$ estimated from $M$ random states, without shot noise.}\label{fig:shots}
+\end{figure}
+
+\section{Open problems}\label{ntsec:11}
+\begin{enumerate}
+\item Noise at higher orders. Is $S_p$ of the states of Theorem~\ref{thm:noise} holographic for other $p\le44$? The third moment is still exact, but it is not of the form of Lemma~\ref{lem:noisypurity}. In $20000$ random choices of channels on up to eight qubits, at order $3$, neither monogamy of mutual information nor the cyclic inequality for five parties failed.
+\item Refined entropies above order $1$. For which $p$ is the function $\widetilde F_p$ holographic in all dimensions? Theorem~\ref{thm:refpos} gives all $p\le1$. Numerically the test for four qubits fails from $p=1.677$ on, while $\widetilde F_p$ stays concave and increasing for $p$ up to $2+\sqrt3$, and for the dimensions of Theorem~\ref{thm:refined} with $d=2$ the combination is negative above $p=4.189$. The proof of Lemma~\ref{lem:coeff} uses Euler's integral with $p<1$.
+\item Real orders in finite dimension. Is $S_p$ within $O(1/D)$ of the large dimension curve for every real $p>0$? Corollary~\ref{cor:near} uses the sum over permutations, which exists for integer $p$ only, and for $p<1$ the moments weigh the small eigenvalues, where we have no bound on the non-planar part.
+\item Is $S_p$ holographic in all dimensions for every real $p$ between $0$ and $44$? The proof of Theorem~\ref{thm:two} uses a recursion that exists for integer $p$ only, and a certificate that is checked one order at a time. A proof that treats all orders together would explain the number $44$, which now comes out of the four qubit polynomial.
+\item How does the threshold order grow with the dimensions? Theorem~\ref{thm:order} is a limit at fixed dimensions. A bound needs the error term in Lemma~\ref{lem:decay} uniformly in $m$ and $m'$, where Watson's lemma gives none.
+\item For qubits in large dimensions, is $F_p$ a mixture with non-negative weights of the entropy curves of perfect tensors? Our proof produces flower graphs only, and we have no closed form for the inversion that decides the question.
+\item What fraction of single states violates monogamy, as a function of the dimensions and the order? Lemma~\ref{lem:decay} concerns averages of moments, which at large order are carried by rare states, so it gives no information on this fraction.
+\end{enumerate}
+
+\section*{Code and data availability}
+\begingroup\raggedright
+The programs that check the identities, prove Theorems~\ref{thm:two} and~\ref{thm:qubits} in exact arithmetic and draw the figures are at \url{https://github.com/yspennstate/renyi-entropies-of-random-states-holographic-inequalities}. The Math Brain research atlas at \url{https://yspennstate.github.io/math-brain/} is a separate, public page of the research
+program, and the repository at \url{https://github.com/yspennstate/math-brain-public} describes its method.\par\endgroup
+
+\section*{Acknowledgments}
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\begingroup\large
+\section*{Declaration of generative AI}\par\endgroup
+This paper is part of a broader research project on AI proving mathematical problems. An agent running Claude Sonnet 5.6 (Anthropic), working through Math Brain~\cite{MathBrainRepo,MathBrainPaper} on the Brain framework~\cite{BrainFramework}, produced the statements, proofs, computations and text of this paper under the author's direction. The question of whether typical states obey the holographic inequalities is that of~\cite{GH26}. A second Claude Sonnet 5.6 agent, separate from the writer, checked the proofs and reran the exact certificates. A third Claude Sonnet 5.6 agent edited the final text, and a fourth one checked it. The criterion for functions of the dimension goes back to Czech, Shuai and their coauthors and to Fadel and Hern\'andez-Cuenca~\cite{CSWZ24,CS22,FHC22}. The work has not had independent peer review. The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}\small
+\bibitem{BNOSSW15} N.~Bao, S.~Nezami, H.~Ooguri, B.~Stoica, J.~Sully and M.~Walter, The holographic entropy cone, \emph{JHEP} \textbf{2015}, no.~9, 130.
+\bibitem{Brydges19} T.~Brydges, A.~Elben, P.~Jurcevic, B.~Vermersch, C.~Maier, B.~P. Lanyon, P.~Zoller, R.~Blatt and C.~F. Roos, Probing R\'enyi entanglement entropy via randomized measurements, \emph{Science} \textbf{364} (2019), 260--263.
+\bibitem{ColNec16} B.~Collins and I.~Nechita, Random matrix techniques in quantum information theory, \emph{J. Math. Phys.} \textbf{57} (2016), 015215.
+\bibitem{CS22} B.~Czech and S.~Shuai, Holographic cone of average entropies, \emph{Commun. Phys.} \textbf{5} (2022), 244.
+\bibitem{CSWZ24} B.~Czech, S.~Shuai, Y.~Wang and D.~Zhang, Holographic entropy inequalities and the topology of entanglement wedge nesting, \emph{Phys. Rev. D} \textbf{109} (2024), L101903.
+\bibitem{FHC22} M.~Fadel and S.~Hern\'andez-Cuenca, Symmetrized holographic entropy cone, \emph{Phys. Rev. D} \textbf{105} (2022), 086008.
+\bibitem{AD56} N.~Aronszajn and W.~F.~Donoghue, \emph{On exponential representations of analytic functions in the upper half-plane with positive imaginary part}, J. Anal. Math. \textbf{5} (1956), 321--388.
+\bibitem{Dong16} X.~Dong, The gravity dual of R\'enyi entropy, \emph{Nature Commun.} \textbf{7} (2016) 12472.
+
+\bibitem{Geman80} S.~Geman, A limit theorem for the norm of random matrices, \emph{Ann. Probab.} \textbf{8} (1980) 252--261.
+
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, \url{https://dlmf.nist.gov/}.
+\bibitem{GH26} G.~Grimaldi and M.~Headrick, Holographic entropy inequalities and typical states, 2026, \href{https://arxiv.org/abs/2610.33905}{arXiv:2610.33905}.
+\bibitem{HT03} U.~Haagerup and S.~Thorbj\o rnsen, Random matrices with complex Gaussian entries, \emph{Expo. Math.} \textbf{21} (2003), 293--337.
+\bibitem{HNQTWY16} P.~Hayden, S.~Nezami, X.-L. Qi, N.~Thomas, M.~Walter and Z.~Yang, Holographic duality from random tensor networks, \emph{JHEP} \textbf{2016}, no.~11, 009, \href{https://arxiv.org/abs/1601.01694}{arXiv:1601.01694}.
+\bibitem{HSS92} P.~J. Hanlon, R.~P. Stanley and J.~R. Stembridge, Some combinatorial aspects of the spectra of normally distributed random matrices, \emph{Contemp. Math.} \textbf{138} (1992), 151--174.
+\bibitem{HHM13} P.~Hayden, M.~Headrick and A.~Maloney, Holographic mutual information is monogamous, \emph{Phys. Rev. D} \textbf{87} (2013), 046003.
+\bibitem{HKP20} H.-Y. Huang, R.~Kueng and J.~Preskill, Predicting many properties of a quantum system from very few measurements, \emph{Nat. Phys.} \textbf{16} (2020), 1050--1057.
+\bibitem{Led01} M.~Ledoux, \emph{The concentration of measure phenomenon}, American Mathematical Society, 2001.
+\bibitem{LMW13} N.~Linden, M.~Mosonyi and A.~Winter, The structure of R\'enyi entropic inequalities, \emph{Proc. R. Soc. A} \textbf{469} (2013), 20120737.
+\bibitem{LP88} S.~Lloyd and H.~Pagels, Complexity as thermodynamic depth, \emph{Ann. Physics} \textbf{188} (1988), 186--213.
+\bibitem{MP67} V.~A. Marchenko and L.~A. Pastur, Distribution of eigenvalues for some sets of random matrices, \emph{Mat. Sb.} \textbf{72} (1967), 507--536.
+\bibitem{Page93} D.~N. Page, Average entropy of a subsystem, \emph{Phys. Rev. Lett.} \textbf{71} (1993), 1291--1294.
+\bibitem{RT06} S.~Ryu and T.~Takayanagi, Holographic derivation of entanglement entropy from AdS/CFT, \emph{Phys. Rev. Lett.} \textbf{96} (2006), 181602.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\linespread{1.25}\selectfont\pdflinkmargin=0pt\relax\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Defined at\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Defined at\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$n$, $d_i$, $D$, $\Psi$ & number of parties less one, their dimensions, total dimension, the random state & \ref{sec:statements}, \ref{sec:large}, \ref{sec:two}, \ref{sec:order}, \ref{sec:qubits}, \ref{sec:refined}, \ref{ntsec:11} & \hyperref[nt:nD]{p.~\pageref*{nt:nD}}\\
+$V$, $\rho$, $t$, $\mathcal E_i$ & qubits of a noisy state, the state, global noise, one qubit channels & \ref{sec:noise} & \hyperref[nt:noisy]{p.~\pageref*{nt:noisy}}\\
+$O$ & environment purifying the noisy state & \ref{sec:noise} & \hyperref[nt:O]{p.~\pageref*{nt:O}}\\
+$\alpha_i$, $\gamma_i$, $\alpha_A$, $\gamma_A$, $\mathcal E_A$ & two numbers of a channel; products over a set & \ref{sec:noise} & \hyperref[nt:alpha]{p.~\pageref*{nt:alpha}}\\
+$D_t$, $r_A$ & effective dimension and ratio for a noisy state & \ref{sec:noise} & \hyperref[nt:Dt]{p.~\pageref*{nt:Dt}}\\
+$\mathbb F$ & exchange of two copies & \ref{sec:noise} & \hyperref[nt:F]{p.~\pageref*{nt:F}}\\
+$J$ & Choi state of a channel & \ref{sec:noise} & \hyperref[nt:J]{p.~\pageref*{nt:J}}\\
+$z$, $E$, $W$, $\Pi$, $W_b$, $Y_b$, $G$ & objects in the proof of the channel bound & \ref{sec:noise} & \hyperref[nt:z]{p.~\pageref*{nt:z}}\\
+$x_i$, $\nu_i$, $L_t$ & party weights, Bell pair weights, logarithm of $D_t$ & \ref{sec:noise} & \hyperref[nt:nu]{p.~\pageref*{nt:nu}}\\
+$s_k$ & entropy from the average purity of $k$ noisy qubits & \ref{sec:exp} & \hyperref[nt:sk]{p.~\pageref*{nt:sk}}\\
+$\eta$ & fraction of the Bloch vector kept by each qubit & \ref{sec:exp} & \hyperref[nt:eta]{p.~\pageref*{nt:eta}}\\
+$R$, $d_R$, $\rho_R$ & set of parties, its dimension, its reduced state & \ref{sec:statements}, \ref{sec:crit}, \ref{sec:large}, \ref{sec:two}, \ref{sec:order}, \ref{sec:exp} & \hyperref[nt:R]{p.~\pageref*{nt:R}}\\
+$x_R$, $L$ & $\ln d_R$ and $\ln D$ & \ref{sec:statements}, \ref{ntsec:1}, \ref{sec:crit}, \ref{sec:large}, \ref{sec:two}, \ref{sec:refined} & \hyperref[nt:xR]{p.~\pageref*{nt:xR}}\\
+$p$, $S_p$ & order, R\'enyi entropy of the average moment & \ref{sec:statements}, \ref{sec:large}, \ref{sec:two}, \ref{sec:order}, \ref{sec:qubits}, \ref{sec:refined}, \ref{ntsec:11} & \hyperref[nt:Sp]{p.~\pageref*{nt:Sp}}\\
+$y$ & $L/2-x$; for a region $R$ it is $\frac12\ln(D/d_R^2)$ & \ref{sec:statements}, \ref{ntsec:1}, \ref{sec:large}, \ref{sec:two}, \ref{sec:refined} & \hyperref[nt:y]{p.~\pageref*{nt:y}}\\
+$P_p$ & moment polynomial for integer $p$, a hypergeometric series in general & \ref{sec:statements}, \ref{sec:large} & \hyperref[nt:Pp]{p.~\pageref*{nt:Pp}}\\
+$N(p,k)$ & the Narayana numbers & \ref{sec:statements}, \ref{sec:large} & \hyperref[nt:N]{p.~\pageref*{nt:N}}\\
+$F_p$ & large dimension entropy as a function of $\ln d_R$ & \ref{sec:statements}, \ref{sec:large}, \ref{sec:two}, \ref{sec:refined}, \ref{ntsec:11} & \hyperref[nt:Fp]{p.~\pageref*{nt:Fp}}\\
+$\Omega_p$ & monogamy combination & \ref{sec:statements}, \ref{sec:order}, \ref{sec:qubits}, \ref{sec:single} & \hyperref[nt:Om]{p.~\pageref*{nt:Om}}\\
+$u$, $f_\ell$, $\mu$ & $F(x)/x$, flower functions, their weights & \ref{sec:crit}, \ref{sec:large} & \hyperref[nt:u]{p.~\pageref*{nt:u}}\\
+$g$ & $P'/((p-1)P)$, equal to $F_p'(L/2-y)$ & \ref{sec:large} & \hyperref[nt:g]{p.~\pageref*{nt:g}}\\
+$C$, $S$, $w$ & $\coth y$, $C^2-1$, $(p-1)g/p$ in the concavity argument & \ref{sec:large} & \hyperref[nt:CSw]{p.~\pageref*{nt:CSw}}\\
+$\psi$ & the cubic of the concavity argument & \ref{sec:large} & \hyperref[nt:cubic]{p.~\pageref*{nt:cubic}}\\
+$r_1$, $r_2$, $r_3$ & the three roots of the cubic $\psi$ & \ref{sec:large} & \hyperref[nt:roots]{p.~\pageref*{nt:roots}}\\
+$q$, $\rho$ & the quadratic of the concavity argument and its smaller root & \ref{sec:large} & \hyperref[nt:rho]{p.~\pageref*{nt:rho}}\\
+$h$ & $F'$ for integer orders at finite dimension & \ref{sec:two} & \hyperref[nt:h]{p.~\pageref*{nt:h}}\\
+$C_p$, $Q_p$, $R_p$, $N_p$ & Wishart moment, its polynomial in $\cosh2y$, the concavity test (in Section 5, $C=\cosh2y$) & \ref{sec:two} & \hyperref[nt:CQ]{p.~\pageref*{nt:CQ}}\\
+$K_p$ & constant in the distance to the large dimension curve & \ref{sec:statements} & \hyperref[nt:Kp]{p.~\pageref*{nt:Kp}}\\
+$\kappa(R)$ & limit of $(p-1)S_p(R)/\ln p$ at large order, equal to $(d_R-1)(D/d_R-1)$ & \ref{sec:order} & \hyperref[nt:kap]{p.~\pageref*{nt:kap}}\\
+$s_1$, $s_2$ & entropies of one and two of four qubits & \ref{sec:qubits} & \hyperref[nt:s12]{p.~\pageref*{nt:s12}}\\
+$\widetilde S_p$ & refined R\'enyi entropy & \ref{sec:refined} & \hyperref[nt:tS]{p.~\pageref*{nt:tS}}\\
+$M_p$ & the combination $\Omega_p$ for four qubits, as an experiment forms it & \ref{sec:exp}, \ref{sec:qubits} & \hyperref[nt:Mp]{p.~\pageref*{nt:Mp}}\\
+$\mu_c$, $\varphi_p(c)$ & Marchenko--Pastur law and its escort entropy & \ref{sec:refined} & \hyperref[nt:muc]{p.~\pageref*{nt:muc}}\\
+$\Delta_p$, $\delta_p(d)$ & a combination of refined entropies and its large dimension limit & \ref{sec:refined} & \hyperref[nt:Dp]{p.~\pageref*{nt:Dp}}\\
+$\Phi_p$, $\widetilde F_p$ & refined large dimension curve & \ref{sec:refined} & \hyperref[nt:Phi]{p.~\pageref*{nt:Phi}}\\
+$Z_p$ & moment of $\mu_c$, equal to a hypergeometric function & \ref{sec:refined} & \hyperref[nt:Zp]{p.~\pageref*{nt:Zp}}\\
+$b_k$ & coefficients of the series of $-\ln Z_p/p$ & \ref{sec:refined} & \hyperref[nt:bk]{p.~\pageref*{nt:bk}}\\
+$\beta_k$ & coefficients of $-\Phi_p$ in powers of $e^{-2y}$ & \ref{sec:refined} & \hyperref[nt:beta]{p.~\pageref*{nt:beta}}\\
+$\theta_p$ & boundary value of $\operatorname{Im}f_p$ on the cut, where $f_p=-\ln Z_p/p$ & \ref{sec:refined} & \hyperref[nt:th]{p.~\pageref*{nt:th}}\\
+$\tau$, $\omega$ & the ratio and the angle that describe $\theta_p$ & \ref{sec:refined} & \hyperref[nt:tau]{p.~\pageref*{nt:tau}}\\
+\end{longtable}\clearpage
+\endgroup
+\end{document}
